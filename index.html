@@ -138,6 +138,10 @@ select.ord{height:48px;border-radius:999px;border:1.5px solid var(--line);paddin
 :root[data-theme=dark] .add{background:#3a342e}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .add{background:#3a342e}}
 .add.ok{background:var(--or)!important}
+.add:disabled{background:#9a928a!important;cursor:not-allowed}
+.stk{display:block;margin-top:6px;font-size:13px;font-weight:600}
+.stk.ok{color:#2f8f4e}.stk.lo{color:#e0610e}.stk.no{color:#b3261e}
+#mSt{margin:8px 0}.madd:disabled{background:#9a928a!important;cursor:not-allowed}#mSt small{color:var(--mu,#8a8178);font-weight:400}
 .empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mute)}
 </style>
 <section class="sec" id="productos">
@@ -386,6 +390,7 @@ footer .logo{color:#fff;margin-bottom:10px}
       <small id="mCat"></small>
       <h2 id="mTitle"></h2>
       <div class="mpr" id="mPr"></div>
+      <div id="mSt"></div>
       <p id="mX"></p>
       <h3>Características</h3>
       <ul id="mF"></ul>
@@ -410,60 +415,62 @@ const BANCO = {banco:'Itaú', titular:'Manuel Peña', cuenta:'620012363', ci:'69
 /* Productos de Dropi Paraguay. id = código del producto en Dropi (buscalo con "#" en el catálogo).
    p = precio de venta al cliente, o = precio tachado (opcional). */
 const P = [
- {id:'34513',n:'Mini ventilador de mano recargable',c:'Verano',p:99000,o:119000,d:'Potente, con pantalla digital y 120 velocidades. Para el calor en cualquier lugar.',ic:'pb',tag:'Para el calor',pop:10},
+ {id:'34513',n:'Mini ventilador de mano recargable',c:'Verano',p:79000,o:119000,d:'Potente, con pantalla digital y 120 velocidades. Para el calor en cualquier lugar.',ic:'pb',tag:'Para el calor',pop:10},
  {id:'3038',n:'Ventilador de cuello recargable',c:'Verano',p:119000,d:'Manos libres, sin aspas y con 3 velocidades. Hasta 6 horas por carga.',ic:'head',tag:'Nuevo',pop:9},
- {id:'36427',n:'Cinta LED RGB 5 metros con control',c:'Iluminación',p:129000,o:159000,d:'Colores y efectos para tu pieza, con control remoto de 44 botones.',ic:'ring',tag:'Oferta',pop:9},
- {id:'23030',n:'Cámara foco WiFi 360°',c:'Hogar',p:119000,d:'Se enrosca como un foco y ves tu casa desde el celular, de día y de noche.',ic:'car',pop:8},
+ {id:'36427',n:'Cinta LED RGB 5 metros con control',c:'Iluminación',p:99000,o:159000,d:'Colores y efectos para tu pieza, con control remoto de 44 botones.',ic:'ring',tag:'Oferta',pop:9},
+ {id:'23030',n:'Cámara foco WiFi 360°',c:'Hogar',p:99000,o:119000,d:'Se enrosca como un foco y ves tu casa desde el celular, de día y de noche.',ic:'car',pop:8},
  {id:'22277',n:'Micrófono inalámbrico doble para celular',c:'Celular',p:169000,o:199000,d:'2 micrófonos de solapa, receptor USB‑C y adaptador para iPhone.',ic:'buds',tag:'Más vendido',pop:9},
- {id:'22502',n:'Mini luz LED con clip para celular',c:'Celular',p:149000,o:179000,d:'Recargable por USB‑C. Para selfies, videollamadas y streaming.',ic:'ring',pop:7},
- {id:'14393',n:'Kit para crear contenido con celular',c:'Celular',p:119000,o:149000,d:'Trípode, micrófono, luz LED y soporte para grabar como profesional.',ic:'ring',tag:'Oferta',pop:8},
+ {id:'22502',n:'Mini luz LED con clip para celular',c:'Celular',p:119000,o:179000,d:'Recargable por USB‑C. Para selfies, videollamadas y streaming.',ic:'ring',pop:7},
+ {id:'14393',n:'Kit para crear contenido con celular',c:'Celular',p:69000,o:149000,d:'Trípode, micrófono, luz LED y soporte para grabar como profesional.',ic:'ring',tag:'Oferta',pop:8},
  {id:'11162',n:'Funda impermeable para celular',c:'Celular',p:79000,d:'Para la piscina, el río o la lluvia. La pantalla táctil sigue funcionando.',ic:'car',pop:7},
- {id:'11159',n:'Brazalete deportivo para celular',c:'Celular',p:69000,d:'Para correr o caminar con el celular en el brazo. Varios colores.',ic:'car',pop:5},
- {id:'14267',n:'Auriculares gamer con micrófono',c:'Audio',p:169000,d:'Para PC, notebook, celular y consolas. Ideales para jugar y clases online.',ic:'head',pop:7},
- {id:'3427',n:'Auricular gamer Perseo con luz',c:'Audio',p:159000,d:'Sonido 5.1, luz multicolor y micrófono flexible. Para PC y PlayStation.',ic:'head',pop:6},
- {id:'22006',n:'Parlante Bluetooth con luces RGB',c:'Audio',p:149000,d:'Liviano, con luces de colores y batería recargable.',ic:'spk',pop:7},
- {id:'35574',n:'Radio portátil solar con Bluetooth',c:'Audio',p:179000,d:'AM, FM y onda corta, Bluetooth y panel solar. Ideal para cortes de luz.',ic:'spk',pop:6},
- {id:'6357',n:'Receptor Bluetooth de audio',c:'Audio',p:79000,d:'Convierte el equipo del auto o cualquier parlante en Bluetooth.',ic:'chg',pop:7},
+ {id:'11159',n:'Brazalete deportivo para celular',c:'Celular',p:59000,o:69000,d:'Para correr o caminar con el celular en el brazo. Varios colores.',ic:'car',pop:5},
+ {id:'14267',n:'Auriculares gamer con micrófono',c:'Audio',p:149000,o:169000,d:'Para PC, notebook, celular y consolas. Ideales para jugar y clases online.',ic:'head',pop:7},
+ {id:'3427',n:'Auricular gamer Perseo con luz',c:'Audio',p:139000,o:159000,d:'Sonido 5.1, luz multicolor y micrófono flexible. Para PC y PlayStation.',ic:'head',pop:6},
+ {id:'22006',n:'Parlante Bluetooth con luces RGB',c:'Audio',p:119000,o:149000,d:'Liviano, con luces de colores y batería recargable.',ic:'spk',pop:7},
+ {id:'35574',n:'Radio portátil solar con Bluetooth',c:'Audio',p:159000,o:179000,d:'AM, FM y onda corta, Bluetooth y panel solar. Ideal para cortes de luz.',ic:'spk',pop:6},
+ {id:'6357',n:'Receptor Bluetooth de audio',c:'Audio',p:69000,o:79000,d:'Convierte el equipo del auto o cualquier parlante en Bluetooth.',ic:'chg',pop:7},
  {id:'8557',n:'Cargador inalámbrico 3 en 1 plegable',c:'Carga',p:209000,d:'Carga el celular, el reloj y los auriculares a la vez. Compatible con MagSafe.',ic:'chg',tag:'Nuevo',pop:7},
  {id:'31676',n:'Cargador para auto 4 en 1',c:'Carga',p:159000,d:'Con cables retráctiles USB‑C y Lightning, y puertos USB. Carga rápida.',ic:'chg',pop:7},
  {id:'24252',n:'Cámara para auto con 2 cámaras Full HD',c:'Auto y moto',p:279000,d:'Graba adelante y adentro, visión nocturna y sensor de impacto.',ic:'car',tag:'Más vendido',pop:8},
  {id:'9034',n:'Inflador portátil recargable',c:'Auto y moto',p:289000,o:335000,d:'Infla cubiertas de auto, moto y bici, y pelotas. Con pantalla digital.',ic:'pb',tag:'Oferta',pop:8},
- {id:'36563',n:'Autoradio Bluetooth Crown',c:'Auto y moto',p:219000,d:'Bluetooth, USB, AUX y radio FM, con control remoto.',ic:'spk',pop:6},
- {id:'15870',n:'Cargador USB para moto',c:'Auto y moto',p:129000,d:'Puerto USB y toma de encendedor con tapa protectora. Funciona de 12 a 45 V.',ic:'chg',pop:6},
- {id:'18577',n:'Soporte plegable para notebook',c:'Computación',p:119000,d:'De aluminio, regulable en altura. Mejora la postura y la ventilación.',ic:'kb',pop:7},
+ {id:'36563',n:'Autoradio Bluetooth Crown',c:'Auto y moto',p:199000,o:219000,d:'Bluetooth, USB, AUX y radio FM, con control remoto.',ic:'spk',pop:6},
+ {id:'15870',n:'Cargador USB para moto',c:'Auto y moto',p:109000,o:129000,d:'Puerto USB y toma de encendedor con tapa protectora. Funciona de 12 a 45 V.',ic:'chg',pop:6},
+ {id:'18577',n:'Soporte plegable para notebook',c:'Computación',p:89000,o:119000,d:'De aluminio, regulable en altura. Mejora la postura y la ventilación.',ic:'kb',pop:7},
  {id:'27352',n:'Hub USB‑C de 4 puertos',c:'Computación',p:155000,d:'4 puertos USB 3.1 de hasta 5 Gbps para notebook, PC o tablet.',ic:'kb',pop:5},
  {id:'17891',n:'Repetidor WiFi LUO 300 Mbps',c:'Computación',p:165000,d:'4 antenas para llevar el WiFi a toda la casa. Con puerto de red.',ic:'kb',pop:7},
- {id:'38473',n:'Lámpara LED magnética recargable',c:'Iluminación',p:139000,o:169000,d:'Barra de 30 cm sin cables. Para el escritorio, la cocina o el placard.',ic:'ring',pop:7},
- {id:'23117',n:'Lámpara de escritorio recargable',c:'Iluminación',p:119000,d:'Plegable, con soporte para celular y batería de 800 mAh.',ic:'ring',pop:7},
- {id:'40190',n:'Lámpara solar LED de colores',c:'Iluminación',p:89000,o:119000,d:'Se carga con el sol o por USB. Para cortes de luz, camping o el patio.',ic:'ring',pop:6},
+ {id:'38473',n:'Lámpara LED magnética recargable',c:'Iluminación',p:89000,o:169000,d:'Barra de 30 cm sin cables. Para el escritorio, la cocina o el placard.',ic:'ring',pop:7},
+ {id:'23117',n:'Lámpara de escritorio recargable',c:'Iluminación',p:89000,o:119000,d:'Plegable, con soporte para celular y batería de 800 mAh.',ic:'ring',pop:7},
+ {id:'40190',n:'Lámpara solar LED de colores',c:'Iluminación',p:69000,o:119000,d:'Se carga con el sol o por USB. Para cortes de luz, camping o el patio.',ic:'ring',pop:6},
  {id:'17598',n:'Mini aspiradora inalámbrica 2 en 1',c:'Hogar',p:119000,d:'Aspira y sopla. Recargable por USB, para la casa y el auto.',ic:'pb',pop:7},
- {id:'5959',n:'Soporte flexible de celular con pinza',c:'Celular',p:59000,o:79000,d:'Brazo flexible para la cama o el escritorio. Ver series sin sostener el celular.',ic:'car',tag:'Oferta',pop:9},
- {id:'32633',n:'Soporte de cuello para celular',c:'Celular',p:139000,d:'Manos libres para ver videos y hacer videollamadas acostado o sentado.',ic:'car',pop:7},
+ {id:'5959',n:'Soporte flexible de celular con pinza',c:'Celular',p:49000,o:79000,d:'Brazo flexible para la cama o el escritorio. Ver series sin sostener el celular.',ic:'car',tag:'Oferta',pop:9},
+ {id:'32633',n:'Soporte de cuello para celular',c:'Celular',p:119000,o:139000,d:'Manos libres para ver videos y hacer videollamadas acostado o sentado.',ic:'car',pop:7},
  {id:'13745',n:'Aro de luz LED para celular con espejo',c:'Celular',p:69000,d:'Recargable, 3 intensidades. Se engancha al celular para selfies y videos.',ic:'ring',pop:7},
- {id:'35572',n:'Auriculares Bluetooth 2 en 1',c:'Audio',p:159000,d:'Dos pares de auriculares en un estuche con pantalla digital.',ic:'buds',tag:'Nuevo',pop:8},
- {id:'9132',n:'Parlante Bluetooth resistente al agua',c:'Audio',p:69000,o:89000,d:'Con ventosa para el baño o la cocina. Atiende llamadas.',ic:'spk',pop:7},
- {id:'22799',n:'Soporte magnético para celular',c:'Auto y moto',p:99000,d:'Brazo articulado e imán firme. Para el auto, el escritorio o el gimnasio.',ic:'car',pop:7},
- {id:'14363',n:'Soporte de celular para retrovisor',c:'Auto y moto',p:89000,d:'GPS a la altura de los ojos, gira 360° y no tapa la vista.',ic:'car',pop:7},
- {id:'31713',n:'Soporte impermeable para moto y bici',c:'Auto y moto',p:99000,d:'Protege el celular de la lluvia y gira 360°. Pantalla táctil usable.',ic:'car',tag:'Más vendido',pop:9},
- {id:'37353',n:'Soporte de celular para casco',c:'Auto y moto',p:119000,d:'Se coloca en la mentonera para usar el GPS o grabar tus recorridos.',ic:'car',pop:6},
- {id:'3432',n:'Mouse gamer Kolke Poseidon',c:'Computación',p:119000,d:'Hasta 3200 DPI, 7 botones y luz de 4 colores.',ic:'mouse',pop:7},
- {id:'16072',n:'Mini teclado inalámbrico con touchpad',c:'Computación',p:129000,d:'Recargable y con luz. Ideal para Smart TV, TV Box y PC.',ic:'kb',pop:7},
- {id:'13497',n:'Lápiz táctil para iPad 2018 a 2025',c:'Computación',p:159000,d:'Rechazo de palma y punta de precisión. No necesita Bluetooth.',ic:'kb',pop:6},
- {id:'40165',n:'Pizarra mágica LCD 8,5"',c:'Computación',p:69000,o:89000,d:'Para dibujar y escribir sin papel. Se borra con un botón.',ic:'kb',pop:8},
- {id:'1499',n:'Pack 2 linternas LED recargables',c:'Iluminación',p:139000,d:'Con zoom y luz lateral, carga USB‑C. Para el auto, la casa o camping.',ic:'pb',pop:7},
- {id:'30721',n:'Linterna LED de cabeza recargable',c:'Iluminación',p:109000,d:'Manos libres para trabajos, reparaciones, pesca y camping.',ic:'pb',pop:7},
+ {id:'35572',n:'Auriculares Bluetooth 2 en 1',c:'Audio',p:149000,o:159000,d:'Dos pares de auriculares en un estuche con pantalla digital.',ic:'buds',tag:'Nuevo',pop:8},
+ {id:'9132',n:'Parlante Bluetooth resistente al agua',c:'Audio',p:59000,o:89000,d:'Con ventosa para el baño o la cocina. Atiende llamadas.',ic:'spk',pop:7},
+ {id:'22799',n:'Soporte magnético para celular',c:'Auto y moto',p:79000,o:99000,d:'Brazo articulado e imán firme. Para el auto, el escritorio o el gimnasio.',ic:'car',pop:7},
+ {id:'14363',n:'Soporte de celular para retrovisor',c:'Auto y moto',p:59000,o:89000,d:'GPS a la altura de los ojos, gira 360° y no tapa la vista.',ic:'car',pop:7},
+ {id:'31713',n:'Soporte impermeable para moto y bici',c:'Auto y moto',p:69000,o:99000,d:'Protege el celular de la lluvia y gira 360°. Pantalla táctil usable.',ic:'car',tag:'Más vendido',pop:9},
+ {id:'37353',n:'Soporte de celular para casco',c:'Auto y moto',p:99000,o:119000,d:'Se coloca en la mentonera para usar el GPS o grabar tus recorridos.',ic:'car',pop:6},
+ {id:'3432',n:'Mouse gamer Kolke Poseidon',c:'Computación',p:89000,o:119000,d:'Hasta 3200 DPI, 7 botones y luz de 4 colores.',ic:'mouse',pop:7},
+ {id:'16072',n:'Mini teclado inalámbrico con touchpad',c:'Computación',p:109000,o:129000,d:'Recargable y con luz. Ideal para Smart TV, TV Box y PC.',ic:'kb',pop:7},
+ {id:'13497',n:'Lápiz táctil para iPad 2018 a 2025',c:'Computación',p:149000,o:159000,d:'Rechazo de palma y punta de precisión. No necesita Bluetooth.',ic:'kb',pop:6},
+ {id:'40165',n:'Pizarra mágica LCD 8,5"',c:'Computación',p:59000,o:89000,d:'Para dibujar y escribir sin papel. Se borra con un botón.',ic:'kb',pop:8},
+ {id:'1499',n:'Pack 2 linternas LED recargables',c:'Iluminación',p:109000,o:139000,d:'Con zoom y luz lateral, carga USB‑C. Para el auto, la casa o camping.',ic:'pb',pop:7},
+ {id:'30721',n:'Linterna LED de cabeza recargable',c:'Iluminación',p:99000,o:109000,d:'Manos libres para trabajos, reparaciones, pesca y camping.',ic:'pb',pop:7},
  {id:'14886',n:'Mini linterna LED llavero recargable',c:'Iluminación',p:59000,d:'Chiquita y potente, con mosquetón y abrebotellas.',ic:'pb',pop:7},
- {id:'21445',n:'Luz LED para cartera con sensor',c:'Iluminación',p:69000,d:'Se enciende sola al abrir la cartera o mochila. Recargable.',ic:'ring',pop:6},
+ {id:'21445',n:'Luz LED para cartera con sensor',c:'Iluminación',p:59000,o:69000,d:'Se enciende sola al abrir la cartera o mochila. Recargable.',ic:'ring',pop:6},
  {id:'17899',n:'Pack 10 focos LED 9 W',c:'Iluminación',p:119000,d:'Ahorran hasta 85 % de energía. Funcionan en 220 V.',ic:'ring',pop:6},
- {id:'5021',n:'Auriculares inalámbricos M10',c:'Audio',p:119000,o:149000,d:'Bluetooth 5.3, con estuche de carga y pantalla digital.',ic:'buds',tag:'Más vendido',pop:10},
- {id:'40169',n:'Auriculares Bluetooth con estuche digital',c:'Audio',p:99000,d:'Control táctil, estuche con pantalla y almohadillas de repuesto.',ic:'buds',pop:8},
+ {id:'5021',n:'Auriculares inalámbricos M10',c:'Audio',p:69000,o:149000,d:'Bluetooth 5.3, con estuche de carga y pantalla digital.',ic:'buds',tag:'Más vendido',pop:10},
+ {id:'40169',n:'Auriculares Bluetooth con estuche digital',c:'Audio',p:59000,o:99000,d:'Control táctil, estuche con pantalla y almohadillas de repuesto.',ic:'buds',pop:8},
  {id:'615',n:'Parlante Golden Ultra Bluetooth',c:'Audio',p:299000,o:340000,d:'Sonido potente, batería recargable y salida USB para cargar el celular.',ic:'spk',tag:'Oferta',pop:9},
- {id:'40161',n:'Mini parlante Bluetooth',c:'Audio',p:89000,d:'Con radio FM y cable de carga. En varios colores.',ic:'spk',pop:6},
+ {id:'40161',n:'Mini parlante Bluetooth',c:'Audio',p:49000,o:89000,d:'Con radio FM y cable de carga. En varios colores.',ic:'spk',pop:6},
  {id:'13381',n:'Power bank Ecopower 12.000 mAh',c:'Carga',p:129000,d:'Smart Charge con carga rápida, para Android y iPhone.',ic:'pb',pop:8},
  {id:'2902',n:'Cargador rápido Devia 20 W',c:'Carga',p:119000,d:'Dos puertos: USB‑C de 20 W y USB con Quick Charge 3.0.',ic:'chg',pop:5},
- {id:'19312',n:'Combo de oficina Ecopower',c:'Computación',p:189000,d:'Teclado, mouse inalámbrico y pad. En varios colores.',ic:'kb',pop:5},
- {id:'31453',n:'Aro de luz LED 10" con trípode',c:'Celular',p:219000,o:240000,d:'3 tonos de luz y trípode de hasta 2 m. Para videos, fotos y clases.',ic:'ring',pop:7},
- {id:'38646',n:'Soporte magnético de succión',c:'Auto y moto',p:99000,d:'Se fija al tablero y gira 360°. Para el auto, la oficina o la casa.',ic:'car',pop:7}
+ {id:'19312',n:'Combo de oficina Ecopower',c:'Computación',p:169000,o:189000,d:'Teclado, mouse inalámbrico y pad. En varios colores.',ic:'kb',pop:5},
+ {id:'31453',n:'Aro de luz LED 10" con trípode',c:'Celular',p:189000,o:240000,d:'3 tonos de luz y trípode de hasta 2 m. Para videos, fotos y clases.',ic:'ring',pop:7},
+ {id:'38646',n:'Soporte magnético de succión',c:'Auto y moto',p:59000,o:99000,d:'Se fija al tablero y gira 360°. Para el auto, la oficina o la casa.',ic:'car',pop:7},
+ {id:'23525',n:'Mini rastreador GPS GF‑07',c:'Auto y moto',p:119000,d:'Ubicá tu auto, moto, mochila o mascota desde el celular. Con imán y chip SIM.',ic:'car',tag:'Nuevo',pop:9},
+ {id:'3241',n:'Láser LED anti‑colisión para auto y moto',c:'Auto y moto',p:49000,d:'Proyecta una línea roja detrás del vehículo para que te vean en la lluvia o la niebla.',ic:'ring',tag:'Nuevo',pop:8}
 ];
 
 /* Ficha de cada producto: g = cantidad de fotos (img/ID.webp, img/ID-2.webp…), x = presentación, f = características */
@@ -521,8 +528,16 @@ const DET = {
  '2902':{g:1,x:'Cargador de pared Devia de la línea Smart Series, con dos puertos y carga rápida.',f:['Puerto USB‑C con carga rápida PD de 20 W','Puerto USB con Quick Charge 3.0','Potencia total de 20 W','Entrada 100‑240 V, funciona con la corriente de Paraguay','Fabricado con material ignífugo, certificado CE y RoHS']},
  '19312':{g:1,x:'Combo de oficina 3 en 1 Ecopower EP‑K002: todo lo que necesitás para trabajar o estudiar sin cables.',f:['Incluye teclado, mouse inalámbrico y mousepad a juego','Conexión inalámbrica de 2,4 GHz con un solo receptor USB','Se conecta y funciona: no hace falta instalar nada','Teclado completo con teclado numérico (1 pila AAA)','Mouse de 1200 DPI (1 pila AA)','Funciona con Windows, Mac, Linux y TV Box']},
  '31453':{g:1,x:'Aro de luz LED LUO de 10 pulgadas con trípode, para videos, transmisiones en vivo, maquillaje, fotos y clases virtuales.',f:['Aro de 10 pulgadas (unos 26 cm)','3 tonos de luz: fría, neutra y cálida','Brillo regulable con control en el cable','Trípode extensible de hasta 2 metros','Soporte para celular en el centro del aro','Se conecta por USB: cargador, power bank o computadora']},
- '38646':{g:3,x:'Soporte magnético con base de succión al vacío. Se fija firme al tablero, al escritorio o a la mesa, y gira 360°.',f:['Base con ventosa al vacío: girás a TIGHT para fijar y a OPEN para soltar','Aro magnético que sostiene el celular en cualquier ángulo','Brazo articulado que se pliega cuando no lo usás','Para celulares de 4,7 a 6,9 pulgadas','Incluye láminas adhesivas, toallitas de limpieza y manual']}
+ '38646':{g:3,x:'Soporte magnético con base de succión al vacío. Se fija firme al tablero, al escritorio o a la mesa, y gira 360°.',f:['Base con ventosa al vacío: girás a TIGHT para fijar y a OPEN para soltar','Aro magnético que sostiene el celular en cualquier ángulo','Brazo articulado que se pliega cuando no lo usás','Para celulares de 4,7 a 6,9 pulgadas','Incluye láminas adhesivas, toallitas de limpieza y manual']},
+ '23525':{g:3,x:'Mini rastreador GPS GF‑07: un dispositivo chiquito que te dice dónde está lo que más te importa, desde tu celular.',f:['Ubicación en tiempo real por mensaje o app','Funciona con un chip SIM (no incluido)','Imanes potentes: se pega a cualquier superficie de metal','Escucha remota del entorno','Ranura para tarjeta de memoria y carga por micro USB','Ideal para autos, motos, mochilas, adultos mayores, niños y mascotas']},
+ '3241':{g:3,x:'Luz láser anti‑colisión y antiniebla para auto o moto: proyecta una línea roja en el piso detrás del vehículo para que los demás guarden distancia.',f:['Láser rojo de 200 mW con tecnología LED','Funciona a 12 V, se conecta a la luz de freno','Resistente al agua (IPX4)','Ángulo regulable','Fácil de instalar, liviano y compacto','Garantía de 1 mes por defectos de fábrica']}
 };
+
+/* ===== Stock disponible (copiado de Dropi). Actualizar con Claude ===== */
+const STOCK_FECHA='12/12/2026';
+const STOCK={"34513":99,"3038":56,"36427":100,"23030":98,"22277":100,"22502":100,"14393":67,"11162":99,"11159":150,"14267":100,"3427":149,"22006":100,"35574":75,"6357":48,"8557":77,"31676":100,"24252":99,"9034":126,"36563":100,"15870":99,"18577":0,"27352":100,"17891":99,"38473":91,"23117":99,"40190":100,"17598":99,"5959":105,"32633":100,"13745":200,"35572":53,"9132":40,"22799":100,"14363":44,"31713":45,"37353":105,"3432":150,"16072":97,"13497":110,"40165":100,"1499":462,"30721":100,"14886":111,"21445":94,"17899":100,"5021":695,"40169":100,"615":54,"40161":100,"13381":100,"2902":40,"19312":100,"31453":99,"38646":100,"23525":149,"3241":203};
+const stk=id=>STOCK[id]??99;
+const stHtml=id=>{const s=stk(id);return s<=0?'<span class="stk no">Sin stock por ahora</span>':s<10?`<span class="stk lo">¡Últimas ${s} unidades!</span>`:`<span class="stk ok">Stock: ${s} unidades</span>`};
 
 /* ===== Dibujos de productos ===== */
 const K='#1d1a17',O='#ff6a13',W='#fff';
@@ -548,6 +563,7 @@ const gs=n=>n.toLocaleString('es-PY').replace(/,/g,'.')+' Gs';
 const $=id=>document.getElementById(id);
 let cart={}, cat='Todos';
 try{cart=JSON.parse(localStorage.getItem('mt-cart'))||{}}catch(e){cart={}}
+Object.keys(cart).forEach(k=>{if(!P.some(p=>p.id==k)||stk(k)<=0)delete cart[k];else cart[k]=Math.min(cart[k],stk(k))});
 const save=()=>{try{localStorage.setItem('mt-cart',JSON.stringify(cart))}catch(e){}};
 
 const ORD=['Audio','Celular','Carga','Computación','Auto y moto','Iluminación','Hogar','Verano'];
@@ -558,7 +574,7 @@ function grid(){
   const q=$('q').value.trim().toLowerCase(), o=$('ord').value;
   let L=P.filter(x=>(cat=='Todos'||x.c==cat)&&(x.n+' '+x.d+' '+x.c).toLowerCase().includes(q));
   L.sort((a,b)=>o=='asc'?a.p-b.p:o=='desc'?b.p-a.p:b.pop-a.pop);
-  $('grid').innerHTML=L.length?L.map(x=>`<article class="pc"><div class="pi" data-open="${x.id}">${x.tag?`<span class="tag">${x.tag}</span>`:''}${pic(x)}</div><div class="pb"><small>${x.c}</small><h3 data-open="${x.id}">${x.n}</h3><p>${x.d}</p><button class="more" type="button" data-open="${x.id}">Ver fotos y detalles${DET[x.id]&&DET[x.id].g>1?` (${DET[x.id].g} fotos)`:''}</button><div class="pr"><b>${gs(x.p)}</b>${x.o?`<s>${gs(x.o)}</s>`:''}</div><button class="add" type="button" data-id="${x.id}">Agregar al carrito</button></div></article>`).join(''):`<div class="empty">No encontramos productos con esa búsqueda.</div>`;
+  $('grid').innerHTML=L.length?L.map(x=>`<article class="pc"><div class="pi" data-open="${x.id}">${x.tag?`<span class="tag">${x.tag}</span>`:''}${pic(x)}</div><div class="pb"><small>${x.c}</small><h3 data-open="${x.id}">${x.n}</h3><p>${x.d}</p><button class="more" type="button" data-open="${x.id}">Ver fotos y detalles${DET[x.id]&&DET[x.id].g>1?` (${DET[x.id].g} fotos)`:''}</button><div class="pr"><b>${gs(x.p)}</b>${x.o?`<s>${gs(x.o)}</s>`:''}</div>${stHtml(x.id)}<button class="add" type="button" data-id="${x.id}"${stk(x.id)<=0?' disabled':''}>${stk(x.id)<=0?'Sin stock':'Agregar al carrito'}</button></div></article>`).join(''):`<div class="empty">No encontramos productos con esa búsqueda.</div>`;
 }
 
 function totals(){
@@ -609,8 +625,8 @@ function open(v){$('dr').classList.toggle('on',v);$('ov').classList.toggle('on',
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==cat));grid()});
 $('q').addEventListener('input',grid);
 $('ord').addEventListener('change',grid);
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;cart[id]=(cart[id]||0)+1;save();render();b.classList.add('ok');b.textContent='¡Agregado!';setTimeout(()=>{b.classList.remove('ok');b.textContent='Agregar al carrito'},1200);toast('Producto agregado al carrito')});
-$('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id||b.dataset.rm;if(b.dataset.rm)delete cart[id];else{cart[id]+=+b.dataset.d;if(cart[id]<1)delete cart[id]}save();render()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const id=b.dataset.id;if((cart[id]||0)>=stk(id)){toast('No hay más stock de este producto');return}cart[id]=(cart[id]||0)+1;save();render();if(stk(id)<=0)return;b.classList.add('ok');b.textContent='¡Agregado!';setTimeout(()=>{b.classList.remove('ok');b.textContent='Agregar al carrito'},1200);toast('Producto agregado al carrito')});
+$('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id||b.dataset.rm;if(b.dataset.rm)delete cart[id];else{if(+b.dataset.d>0&&cart[id]>=stk(id)){toast('No hay más stock de este producto');return}cart[id]+=+b.dataset.d;if(cart[id]<1)delete cart[id]}save();render()});
 ['fName','fCi','fTel','fTown','fHood','fAddr','fRef','fMap','fNote'].forEach(i=>$(i).addEventListener('input',link));
 $('fPaid').addEventListener('change',link);
 $('bank').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.cp);toast('Copiado')}catch(err){toast('No se pudo copiar')}});
@@ -631,6 +647,7 @@ function openP(id,push){
   $('mTitle').textContent=x.n;
   $('mPr').innerHTML=`<b>${gs(x.p)}</b>${x.o?`<s>${gs(x.o)}</s><em>Ahorrás ${gs(x.o-x.p)}</em>`:''}`;
   $('mX').textContent=D.x;
+  $('mSt').innerHTML=stHtml(id)+`<small> · actualizado ${STOCK_FECHA}</small>`; $('mAdd').disabled=stk(id)<=0; $('mAdd').textContent=stk(id)<=0?'Sin stock por ahora':'Agregar al carrito';
   $('mF').innerHTML=D.f.map(f=>`<li>${esc(f)}</li>`).join('');
   $('mSl').innerHTML=ph.map((s,i)=>`<img src="${s}" alt="${esc(x.n)}, foto ${i+1}" ${i?'loading="lazy"':''}>`).join('');
   $('mTh').innerHTML=ph.length>1?ph.map((s,i)=>`<button type="button" data-i="${i}" aria-label="Ver foto ${i+1}" aria-current="${i==0}"><img src="${s}" alt=""></button>`).join(''):'';
@@ -653,8 +670,8 @@ $('mTh').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go
 $('mClose').addEventListener('click',closeP);
 $('mdbg').addEventListener('click',closeP);
 $('mMinus').addEventListener('click',()=>{mq=Math.max(1,mq-1);$('mQ').textContent=mq});
-$('mPlus').addEventListener('click',()=>{mq=Math.min(20,mq+1);$('mQ').textContent=mq});
-$('mAdd').addEventListener('click',()=>{if(!cur)return;cart[cur.id]=(cart[cur.id]||0)+mq;save();render();toast(`${mq} agregado${mq>1?'s':''} al carrito`);closeP();open(true)});
+$('mPlus').addEventListener('click',()=>{mq=Math.min(20,stk(cur.id),mq+1);$('mQ').textContent=mq});
+$('mAdd').addEventListener('click',()=>{if(!cur||stk(cur.id)<=0)return;cart[cur.id]=Math.min(stk(cur.id),(cart[cur.id]||0)+mq);save();render();toast(`${mq} agregado${mq>1?'s':''} al carrito`);closeP();open(true)});
 $('mShare').addEventListener('click',async()=>{const u=location.href.split('#')[0]+'#p'+(cur&&cur.id);try{await navigator.clipboard.writeText(u);toast('Enlace copiado')}catch(e){toast('No se pudo copiar el enlace')}});
 $('grid').addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t)openP(t.dataset.open)});
 document.addEventListener('keydown',e=>{if(!cur)return;if(e.key=='Escape')closeP();if(e.key=='ArrowLeft')go(idx()-1);if(e.key=='ArrowRight')go(idx()+1)});
